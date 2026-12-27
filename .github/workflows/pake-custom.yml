@@ -1,41 +1,32 @@
 name: Build Custom YouTube Lite
-
 env:
   NODE_VERSION: "22"
   PNPM_VERSION: "10.26.2"
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build:
-    name: macOS universal
-    runs-on: macos-latest
+    name: macOS Intel
+    runs-on: macos-15-intel
     strategy:
       fail-fast: false
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           persist-credentials: false
-
       - name: Setup Node.js / Rust Environment
         uses: ./.github/actions/setup-env
         with:
           mode: build
-
       - name: Build CLI
         run: pnpm run cli:build
-
       - name: Build App from config
         timeout-minutes: 25
         shell: bash
         run: node dist/cli.js --config pake-custom/app.json
-
       - name: Upload DMG
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v6
