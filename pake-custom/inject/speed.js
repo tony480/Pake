@@ -2,7 +2,7 @@
 /* A manually chosen speed is remembered for next launch. */
 
 const DEFAULT_RATE = 1.25;
-const STORE_KEY = 'yt-lite-playback-rate';
+const STORE_KEY = "yt-lite-playback-rate";
 
 function getSavedRate() {
   const saved = parseFloat(localStorage.getItem(STORE_KEY));
@@ -19,7 +19,7 @@ function applyRate(video) {
 
 function watchVideo(video) {
   applyRate(video);
-  video.addEventListener('ratechange', () => {
+  video.addEventListener("ratechange", () => {
     if (video.playbackRate > 0) {
       localStorage.setItem(STORE_KEY, String(video.playbackRate));
     }
@@ -27,7 +27,7 @@ function watchVideo(video) {
 }
 
 function bindAll() {
-  document.querySelectorAll('video').forEach((video) => {
+  document.querySelectorAll("video").forEach((video) => {
     if (!video.__ytLiteWatched) {
       video.__ytLiteWatched = true;
       watchVideo(video);
