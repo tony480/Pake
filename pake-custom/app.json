@@ -9,8 +9,8 @@
   "height": 800,
   "minWidth": 960,
   "minHeight": 600,
-  "multiArch": true,
-  "targets": "universal",
+  "multiArch": false,
+  "targets": "intel",
   "restoreLastUrl": false,
   "hideTitleBar": false,
   "inject": [
