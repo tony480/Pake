@@ -1,0 +1,23 @@
+/* Hide ad slots and promoted cards on YouTube. */
+/* Only hides ad slots/cards; the player itself stays visible. */
+
+/* Top banner ads */
+#masthead-ad,
+ytd-ad-slot-renderer,
+.ytd-ad-slot-renderer,
+ytd-banner-ad-renderer,
+.ytd-banner-ad-renderer,
+
+/* In-player / companion ads */
+#player-ads,
+ytd-companion-ad-renderer,
+.ytp-ad-module,
+.ytp-ad-overlay-container,
+.ytp-ad-overlay-slot,
+
+/* Promoted feed cards */
+ytd-promoted-video-renderer,
+.ytd-promoted-video-renderer,
+.ytp-promotion {
+  display: none !important;
+}
