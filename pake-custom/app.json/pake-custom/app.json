@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tw93/Pake/main/schema/pake.schema.json",
+  "url": "https://www.youtube.com",
+  "name": "YouTubeLite",
+  "title": "YouTube Lite",
+  "identifier": "com.custom.youtubelite",
+  "icon": "./pake-custom/icon.png",
+  "width": 1280,
+  "height": 800,
+  "minWidth": 960,
+  "minHeight": 600,
+  "multiArch": true,
+  "targets": "universal",
+  "restoreLastUrl": false,
+  "hideTitleBar": false,
+  "inject": [
+    "./pake-custom/inject/youtube-clean.css",
+    "./pake-custom/inject/youtube-clean.js",
+    "./pake-custom/inject/speed.js"
+  ]
+}
